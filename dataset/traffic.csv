@@ -1,0 +1,7 @@
+duration,src_bytes,dst_bytes,count,label
+10,100,50,2,normal
+2,5000,4000,20,attack
+5,200,150,3,normal
+1,7000,6500,30,attack
+7,300,100,4,normal
+3,8000,7200,25,attack

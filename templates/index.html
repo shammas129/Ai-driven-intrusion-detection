@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BankShield AI</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+background:#f8fafc;
+color:#0f172a;
+padding:34px;
+}
+
+.container{
+max-width:1150px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+margin-bottom:26px;
+flex-wrap:wrap;
+gap:16px;
+}
+
+.logo h1{
+font-size:28px;
+font-weight:700;
+letter-spacing:-0.5px;
+}
+
+.logo p{
+font-size:14px;
+color:#64748b;
+margin-top:4px;
+}
+
+.live{
+font-size:13px;
+padding:8px 14px;
+border-radius:30px;
+background:#ecfdf5;
+color:#15803d;
+border:1px solid #bbf7d0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:20px;
+}
+
+.panel{
+background:white;
+border:1px solid #e2e8f0;
+border-radius:18px;
+padding:24px;
+}
+
+.title{
+font-size:17px;
+font-weight:600;
+margin-bottom:18px;
+}
+
+label{
+display:block;
+font-size:13px;
+color:#64748b;
+margin-bottom:6px;
+}
+
+input{
+width:100%;
+padding:12px 14px;
+border:1px solid #e2e8f0;
+border-radius:12px;
+margin-bottom:14px;
+font-size:14px;
+outline:none;
+background:#fff;
+}
+
+input:focus{
+border-color:#2563eb;
+}
+
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:12px;
+background:#0f172a;
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+opacity:0.92;
+}
+
+.result{
+margin-top:16px;
+padding:14px;
+border-radius:14px;
+font-size:14px;
+font-weight:600;
+text-align:center;
+}
+
+.attack{
+background:#fef2f2;
+color:#b91c1c;
+border:1px solid #fecaca;
+}
+
+.normal{
+background:#f0fdf4;
+color:#15803d;
+border:1px solid #bbf7d0;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+margin-bottom:18px;
+}
+
+.box{
+padding:18px;
+border-radius:16px;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+}
+
+.box p{
+font-size:13px;
+color:#64748b;
+margin-bottom:8px;
+}
+
+.box h3{
+font-size:22px;
+font-weight:700;
+}
+
+.list{
+margin-top:10px;
+}
+
+.item{
+padding:12px 0;
+border-bottom:1px solid #e2e8f0;
+font-size:14px;
+color:#334155;
+}
+
+.item:last-child{
+border-bottom:none;
+}
+
+.footer{
+margin-top:20px;
+font-size:13px;
+color:#94a3b8;
+text-align:center;
+}
+
+@media(max-width:900px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="logo">
+<h1>BankShield AI</h1>
+<p>Security monitoring for digital banking systems</p>
+</div>
+
+<div class="live">● Monitoring Active</div>
+</div>
+
+<div class="grid">
+
+<!-- LEFT -->
+<div class="panel">
+
+<div class="title">Session Risk Check</div>
+
+<form action="/predict" method="post">
+
+<label>connection time</label>
+<input type="number" name="duration" required>
+
+<label>Outgoing Data</label>
+<input type="number" name="src_bytes" required>
+
+<label>Incoming Data</label>
+<input type="number" name="dst_bytes" required>
+
+<label>Login Attempts</label>
+<input type="number" name="count" required>
+
+<button type="submit">Analyze Session</button>
+
+</form>
+
+{% if prediction %}
+<div class="result {% if prediction == 'attack' %}attack{% else %}normal{% endif %}">
+{% if prediction == 'attack' %}
+High Risk Session Detected
+{% else %}
+Secure Session Confirmed
+{% endif %}
+</div>
+{% endif %}
+
+</div>
+
+<!-- RIGHT -->
+<div class="panel">
+
+<div class="title">Overview</div>
+
+<div class="stats">
+
+<div class="box">
+<p>Detection Accuracy</p>
+<h3>96%</h3>
+</div>
+
+<div class="box">
+<p>Threats Today</p>
+<h3>18</h3>
+</div>
+
+<div class="box">
+<p>Gateway Status</p>
+<h3>Live</h3>
+</div>
+
+<div class="box">
+<p>Avg Response</p>
+<h3>0.2s</h3>
+</div>
+
+</div>
+
+<div class="title">Recent Alerts</div>
+
+<div class="list">
+<div class="item">Repeated login attempts blocked</div>
+<div class="item">Abnormal session velocity flagged</div>
+<div class="item">Suspicious request burst detected</div>
+<div class="item">Customer traffic operating normally</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+BankShield AI 
+</div>
+
+</div>
+
+</body>
+</html>
